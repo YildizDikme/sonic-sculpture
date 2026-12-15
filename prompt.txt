@@ -1,0 +1,37 @@
+Porselen — Sesimle kırılan, sessizlikle onarılan heykel
+Bu projeyi şimdi geliştir. İlk çalışan sürümden sonra tarayıcıda dene, görüntüyü iki referansla karşılaştır ve bulduğun kusurları düzelterek devam et. Yalnızca plan veya kod örneği verme. Sonunda bana çalışan projeyi, açılış komutunu ve gerçekten yaptığın testleri teslim et.
+Sanat yönetimi
+Tek bir ekran düşün. Yanık turuncu bir fonda dev bir porselen baş, gözleri kapalı, çenesi yukarıda. Ben fısıldadığımda incecik bir çatlak başlıyor. Alkışladığımda heykel dağılıyor. Sustukça parçalar yerlerini buluyor, aralarındaki altın izler kalıyor. Sahnenin adı “Porselen”.
+- Açık gri fondaki sağlam büstü yüz anatomisi, dalgalı saç, çiçeklerin yerleşimi ve tam silüet için kullan. Açılışta arka plan turuncu olsun. İlk ses gelmeden heykel sağlam, altınsız ve sakin dursun.
+- Turuncu fondaki yakın plan, parçalanmanın ilk anındaki hedef kare. Kameraya yakın, sağa ve yukarı bakan yüz kadrajın sağ üçte ikisini doldursun. Sol şakaktan kopan üç büyük kavisli parça sola doğru açılırken yüzdeki ifade bir an daha okunabilsin. Ardından diğer parçalar ayrılsın. Tam bu anı durdurup farklı açılardan inceleyebileyim.
+- Sırlı fildişi porselen, kobalt mavi şakayıklar, ince yaprak damarları, kırık kenarlarda gerçek kalınlık ve sıcak metalik altın kullan. Yüzeydeki yumuşak stüdyo ışığı kamera hareketiyle yer değiştirsin. Altın, ışığı yansıtsın. Neon, yoğun bloom, rastgele parıltı ve dekoratif parçacık kullanma.
+- Heykel tam ekran. Yalnızca küçük bir “Porselen” imzası, “Mikrofonu aç / kapat” ve “Demo” kontrolleri görünsün. İmleç hareketi kamerayı hafifçe döndürsün. H tuşu tüm arayüzü gizlesin, boşluk hareketi durdursun, R heykeli ilk haline döndürsün. Mobilde dokunarak da kontrol edilebilsin.
+Gerçek üç boyutlu sahne
+Mevcut projeyi incele. Boşsa Vite, React, TypeScript ve Three.js ile başla. Uygunsa React Three Fiber kullan. Önce yüzü ve ışığı doğrula, sonra kırılmayı geliştir.
+
+Gerçek bir baş geometrisi oluştur. Kullanılabilir bir GLB varsa değerlendir. Yoksa özgün model üret veya kullanım izni uygun bir klasik büstü uyarlayıp kaynağını ve lisansını yaz. Referans görselleri düzlemde oynatma, ekran görseli olarak arka plana koyma veya kesilmiş resimlerle 3D yanılsaması oluşturma. Yüz ve saç yandan da hacimli görünmeli. Hazır model bulamazsan yapabildiğin en iyi gerçek 3D sürümü kur. Kalite farkını belirt ve daha sonra bir GLB ile değiştirmeyi kolaylaştır.
+
+Kırık parçaları aynı yüzeyden üret. Çiçek desenleri birleşik halde kesintisiz devam etsin. Ana parçaların iç yüzeyi, kırık kenarı, kütle hissi, dönme ekseni ve başlangıç konumu ayrı olsun. Yaklaşık 100–200 farklı boyutta parçayı hedefle. Az sayıda büyük parça silüeti taşısın. Gerekirse kırılma geometrisini önceden hesapla. Onarımda parçalar ters yönde savrulup geçmesin, yavaşlayarak tam yuvalarına otursun. Altın yalnızca gerçek birleşim çizgilerinde belirsin.
+Sesle davranış
+Önceki adımda yaptığın ses analizi varsa onu örnek olarak incele. Henüz ses dosyası eklemediysem projeyi kurmaya hemen başla. Kayıttaki sırayı veya zamanları canlı moda sabitleme. Mikrofon açıldığında aşağıdaki olaylar herhangi bir sırada gelebilir.
+Duyulan olay	Heykelin tepkisi
+Fısıltı	Şakaktan yanağa doğru saç teli inceliğinde yeni çatlaklar ilerlesin.
+Normal konuşma	Parçalar hece ritmiyle hafifçe aralansın. Yüz ifadesi korunmalı.
+Masaya vurma	Her darbe kısa, sönümlenen ayrı bir sarsıntı yaratsın. Parçalar kopmasın.
+Parmak şıklatma	Bir altın iz var olan çatlağı hızla takip etsin. Çatlak yoksa şakakta kısa bir damar oluşsun.
+Alkış	Önce referanstaki kısmi kırılma yaklaşık 300 milisaniye görülsün, ardından heykel tamamen dağılsın. Tek alkış bir kez tetiklensin.
+Sessizlik	Yaklaşık 1,5 saniye sonra onarım başlasın. 3–4 saniye içinde heykel altın dikişlerle birleşsin. Başlangıçtaki sessizlik sağlam heykele iz eklemesin.
+
+
+Yeni ses gelirse onarım o andaki pozdan akıcı biçimde kesilebilsin. Arka plan gürültüsü veya belirsiz bir ses büyük bir patlamayı tetiklemesin.
+Canlı mikrofon ve doğrulama
+- Mikrofonu yalnızca kullanıcı açınca başlat. Canlı ses tarayıcıda işlensin. Harici servise gönderme, varsayılan olarak kaydetme. Mikrofon kapandığında ses izlerini serbest bırak. İzin reddedilirse anlaşılır Türkçe açıklama ve ayrı demo seçeneği sun.
+- Ortamın gürültü tabanını ölç. Ses yüksekliğine ek olarak frekans dağılımı, sesin yükselme hızı, süresi, sönümü ve periyodikliğini değerlendir. Gerekirse tarayıcıda çalışan bir ses sınıflandırıcı veya kullanıcıdan kısa örnekler alan isteğe bağlı kalibrasyon ekle. Benzer şiddetteki alkış, şıklatma ve masa darbesini ayırmaya özellikle çalış.
+- Canlı mod, kayıt testi ve elle tetiklenen demo birbirinden açıkça ayrılsın. Demo, mikrofon kapalıyken de çalışsın. Canlı modda otomatik gösteri oynatma. Kayıt testinde dosya sesini de mikrofonla aynı analiz yolundan geçir.
+- D tuşuyla bir tanılama görünümü aç. Giriş kaynağı, algılanan olay, zaman, ses seviyesi, varsa gerçek sınıflandırma skoru ve FPS görünsün. Ekrana uydurma güven puanları yazma. Emin değilsen “belirsiz” durumunu kullan.
+Çalışma ve teslim
+Paralel ajanlar kullanılabiliyorsa geometri ve ışık, ses analizi, bağımsız testler için işleri ayır. Önce ortak olay arayüzünü belirle. Ana ajan olarak entegrasyonu ve son görsel kaliteyi sen üstlen.
+1. Sağlam, ilk kırılma, tam dağılma ve onarılmış durumları masaüstünde ve mobilde kontrol et. En az bir yan açıdan gerçek derinliği doğrula. Referansla en çok ayrışan üç noktayı bul, düzelt ve tekrar render al.
+2. Ses olaylarının sırasını değiştirerek test et. Özellikle çift masa darbesini, benzer şiddetteki alkış ve şıklatmayı, onarım sırasında konuşmayı ve art arda on dağılma-onarım döngüsünü dene. İlk sınıflandırma sonuçlarını mümkünse elle doğrulanmış ayrı bir kayıtla karşılaştır. Kendi tahminlerini doğru etiket kabul etme.
+3. Üretim derlemesini ve tarayıcı konsolunu kontrol et. Test edebildiğin cihazı, çözünürlüğü ve ölçtüğün performansı yaz. Gerçek mikrofona erişimin yoksa kayıt veya simülasyonla yaptığın testi açıkça ayır. Bana 30 saniyelik canlı doğrulama sırası ver.
+4. Çalışan projeye ek olarak aynı kamerayla çekilmiş dört durumun ekran görüntülerini, mümkünse kısa bir ekran kaydını ve arayüzsüz 16:9 kırılma karesini teslim et. İlk ve son sürüm arasında neleri düzelttiğini, hangi seslerin karışabildiğini ve kalan sorunları kısaca yaz.
